@@ -1,0 +1,64 @@
+{
+  "name": "@m3ui-vue/capacitor",
+  "version": "0.1.0",
+  "description": "Capacitor integration for m3ui-vue: Android's back button through the open surfaces, system bars that follow the theme, native haptics, keyboard insets",
+  "keywords": ["capacitor", "android", "ios", "material-design", "material-3", "m3", "vue", "tailwindcss"],
+  "homepage": "https://m3ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m3ui-vue/m3ui-vue-capacitor.git"
+  },
+  "funding": "https://github.com/sponsors/SrWither",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./haptics": {
+      "types": "./dist/haptics.d.ts",
+      "import": "./dist/haptics.js"
+    },
+    "./styles": "./dist/styles.css"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc -p tsconfig.build.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "@capacitor/app": ">=9",
+    "@capacitor/core": ">=9",
+    "@capacitor/haptics": ">=9",
+    "@m3ui-vue/m3ui-vue": "^1.16.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@capacitor/haptics": { "optional": true }
+  },
+  "devDependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/keyboard": "^9.0.0",
+    "@m3ui-vue/m3ui-vue": "link:../m3ui-vue",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

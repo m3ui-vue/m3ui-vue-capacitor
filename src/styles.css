@@ -1,0 +1,19 @@
+/*
+ * @m3ui-vue/capacitor/styles: a page that feels like an app inside the native shell. Only under the classes
+ * setupM3Capacitor puts on <html> (m3-native, m3-android / m3-ios), so the same CSS is inert in a browser.
+ */
+@layer base {
+  /* No gray flash over a tapped element: the components draw their own ripple */
+  html.m3-native {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* No rubber band or glow past the page's ends: the app's bars stay put */
+  html.m3-native,
+  html.m3-native body {
+    overscroll-behavior: none;
+  }
+  /* No callout (copy / share / open) on a long-pressed link or image: long press is a gesture of the components */
+  html.m3-native :is(a, img) {
+    -webkit-touch-callout: none;
+  }
+}

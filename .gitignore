@@ -1,0 +1,12 @@
+node_modules
+dist
+out
+*.log*
+.DS_Store
+.vscode/*
+.idea
+coverage
+playground/android/app/build
+playground/android/.gradle
+playground/android/build
+playground/ios/App/Pods

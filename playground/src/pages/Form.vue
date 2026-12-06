@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MBottomSheet, MButton, MCard, MDialog, MIconButton, MTextField } from '@m3ui-vue/m3ui-vue'
+import { useKeyboard, hideKeyboard } from '@m3ui-vue/capacitor/keyboard'
+
+const keyboard = useKeyboard()
 
 const name = ref('')
 const email = ref('')
@@ -51,6 +54,7 @@ function send() {
 
     <!-- A chat composer on the screen's bottom edge: it should ride on top of the keyboard -->
     <div class="flex items-center gap-2 border-t border-outline-variant bg-surface-container px-3 py-2">
+      <MIconButton v-if="keyboard.visible.value" icon="keyboard_hide" :label="`Hide keyboard (${keyboard.height.value}px)`" @click="hideKeyboard" />
       <MTextField v-model="message" label="Message" class="flex-1" density="compact" @keydown.enter="send" />
       <MIconButton icon="send" label="Send" variant="filled" @click="send" />
     </div>

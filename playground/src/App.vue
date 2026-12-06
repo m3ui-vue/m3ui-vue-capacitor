@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { MNavigationDrawer, MSnackbar, MTopAppBar, MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MNavigationDrawer, MSnackbar, MSplash, MTopAppBar, MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
 import { MOfflineBanner } from '@m3ui-vue/capacitor/network'
 import { MShareButton } from '@m3ui-vue/capacitor/share'
+import { hideNativeSplash } from '@m3ui-vue/capacitor/splash'
 
 const drawer = ref(false)
+// A start that loads something: MSplash takes over from the native splash and stays until it's done
+const booting = ref(true)
+setTimeout(() => (booting.value = false), 1500)
 const router = useRouter()
 const { theme, cycle } = useTheme()
 const themeIcon = { light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' }
@@ -53,5 +57,6 @@ const sections = [
       </template>
     </MNavigationDrawer>
     <MSnackbar />
+    <MSplash v-model="booting" icon="deployed_code" title="M3 Capacitor" :loading-delay="600" @shown="hideNativeSplash" />
   </div>
 </template>

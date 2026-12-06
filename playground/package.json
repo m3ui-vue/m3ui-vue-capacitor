@@ -11,10 +11,13 @@
   "dependencies": {
     "@capacitor/android": "^9.1.0",
     "@capacitor/app": "^9.0.2",
+    "@capacitor/camera": "^9.0.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/haptics": "^9.0.0",
+    "@capacitor/keyboard": "^9.0.0",
     "@capacitor/network": "^9.0.2",
     "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
     "@m3ui-vue/capacitor": "workspace:*",
     "@m3ui-vue/m3ui-vue": "link:../../m3ui-vue",
     "vue": "^3.5.46",

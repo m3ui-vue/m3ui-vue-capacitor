@@ -1,6 +1,6 @@
 {
   "name": "@m3ui-vue/capacitor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capacitor integration for m3ui-vue: Android's back button through the open surfaces, system bars that follow the theme, native haptics, keyboard insets",
   "keywords": [
     "capacitor",
@@ -40,6 +40,14 @@
       "types": "./dist/share.d.ts",
       "import": "./dist/share.js"
     },
+    "./splash": {
+      "types": "./dist/splash.d.ts",
+      "import": "./dist/splash.js"
+    },
+    "./keyboard": {
+      "types": "./dist/keyboard.d.ts",
+      "import": "./dist/keyboard.js"
+    },
     "./styles": "./dist/styles.css"
   },
   "main": "./dist/index.js",
@@ -58,8 +66,10 @@
     "@capacitor/app": ">=9",
     "@capacitor/core": ">=9",
     "@capacitor/haptics": ">=9",
+    "@capacitor/keyboard": ">=9",
     "@capacitor/network": ">=9",
     "@capacitor/share": ">=9",
+    "@capacitor/splash-screen": ">=9",
     "@m3ui-vue/m3ui-vue": "^1.16.0",
     "vue": "^3.5.0"
   },
@@ -72,6 +82,12 @@
     },
     "@capacitor/share": {
       "optional": true
+    },
+    "@capacitor/splash-screen": {
+      "optional": true
+    },
+    "@capacitor/keyboard": {
+      "optional": true
     }
   },
   "devDependencies": {
@@ -81,7 +97,8 @@
     "@capacitor/keyboard": "^9.0.0",
     "@capacitor/network": "^9.0.2",
     "@capacitor/share": "^9.0.2",
-    "@m3ui-vue/m3ui-vue": "link:../m3ui-vue",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@m3ui-vue/m3ui-vue": "^1.16.0",
     "@types/node": "^24.0.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.6.0",

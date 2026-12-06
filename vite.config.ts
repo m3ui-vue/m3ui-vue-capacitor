@@ -26,6 +26,8 @@ export default defineConfig({
         haptics: resolve(import.meta.dirname, 'src/haptics.ts'),
         network: resolve(import.meta.dirname, 'src/network.ts'),
         share: resolve(import.meta.dirname, 'src/share.ts'),
+        keyboard: resolve(import.meta.dirname, 'src/keyboard.ts'),
+        splash: resolve(import.meta.dirname, 'src/splash.ts'),
       },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

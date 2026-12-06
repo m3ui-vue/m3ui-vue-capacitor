@@ -10,6 +10,8 @@ export default defineConfig({
     alias: [
       { find: '@m3ui-vue/capacitor/network', replacement: resolve(import.meta.dirname, '../src/network.ts') },
       { find: '@m3ui-vue/capacitor/share', replacement: resolve(import.meta.dirname, '../src/share.ts') },
+      { find: '@m3ui-vue/capacitor/keyboard', replacement: resolve(import.meta.dirname, '../src/keyboard.ts') },
+      { find: '@m3ui-vue/capacitor/splash', replacement: resolve(import.meta.dirname, '../src/splash.ts') },
       { find: '@m3ui-vue/capacitor/haptics', replacement: resolve(import.meta.dirname, '../src/haptics.ts') },
       { find: '@m3ui-vue/capacitor/styles', replacement: resolve(import.meta.dirname, '../src/styles.css') },
       { find: /^@m3ui-vue\/capacitor$/, replacement: resolve(import.meta.dirname, '../src/index.ts') },

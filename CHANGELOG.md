@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- `@m3ui-vue/capacitor/splash`: `hideNativeSplash()`, for m3ui-vue's `MSplash` `@shown` (with `launchAutoHide: false`)
+- `usePermission()`: a runtime permission asked with m3ui-vue's `MPermissionPrompt` first, the system's prompt on
+  Continue, and the settings once it's denied for good (`openSettings`)
+- `@m3ui-vue/capacitor/keyboard`: `useKeyboard()` (`visible`, `height`, `m3-keyboard-open` on `<html>`) and
+  `hideKeyboard()`
+
+## [0.1.0] - 2026-12-06
 
 Needs `@m3ui-vue/m3ui-vue` 1.16.0.
 

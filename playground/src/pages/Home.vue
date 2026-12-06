@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  MBottomSheet, MButton, MSwitch, MCard, MDatePicker, MDialog, MFabMenu, MSelect, MSideSheet, haptic,
+  MBottomSheet, MButton, MSwitch, MCard, MDatePicker, MDialog, MFabMenu, MPermissionPrompt, MSelect, MSideSheet, haptic,
   type HapticType,
 } from '@m3ui-vue/m3ui-vue'
+import { Camera } from '@capacitor/camera'
+import type { PermissionState } from '@capacitor/core'
+import { usePermission } from '@m3ui-vue/capacitor'
 
 const dialog = ref(false)
 // viewport-fit=cover: the page runs under the system bars and the components pad themselves (edge to edge). Off:
@@ -22,6 +25,16 @@ const fruits = [
   { value: 'banana', label: 'Banana' },
   { value: 'cherry', label: 'Cherry' },
 ]
+// 'limited' (iOS photos) doesn't apply to the camera
+const cam = (p: { camera: string }) => p.camera as PermissionState
+const camera = usePermission({
+  check: () => Camera.checkPermissions().then(cam),
+  request: () => Camera.requestPermissions({ permissions: ['camera'] }).then(cam),
+})
+const cameraResult = ref('')
+async function useCamera() {
+  cameraResult.value = (await camera.ask()) ? 'granted' : `not granted (${camera.state.value})`
+}
 const kinds: HapticType[] = ['longPress', 'keyboardTap', 'reject', 'confirm', 'segmentTick', 'toggleOn', 'toggleOff']
 </script>
 
@@ -54,6 +67,23 @@ const kinds: HapticType[] = ['longPress', 'keyboardTap', 'reject', 'confirm', 's
       <MSelect v-model="fruit" label="Fruit" :options="fruits" />
       <MDatePicker v-model="date" label="Date" />
     </MCard>
+
+    <MCard variant="filled" class="p-4">
+      <p class="mb-1 text-title-medium">Permission</p>
+      <p class="mb-3 text-body-medium text-on-surface-variant">Explained first, then Android's prompt; after two no's, the denied text.</p>
+      <div class="flex items-center gap-3">
+        <MButton variant="tonal" icon="photo_camera" @click="useCamera">Use the camera</MButton>
+        <span class="text-body-medium">{{ cameraResult }}</span>
+      </div>
+    </MCard>
+
+    <MPermissionPrompt
+      v-bind="camera.prompt.value"
+      icon="photo_camera"
+      title="Use the camera?"
+      text="The playground uses it to scan a QR code. Nothing leaves the phone."
+      denied-text="Camera access is off for this app. Turn it on in the app's settings, under Permissions."
+    />
 
     <MCard variant="filled" class="p-4">
       <p class="mb-3 text-title-medium">Haptics</p>

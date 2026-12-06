@@ -102,3 +102,5 @@ export function createM3Capacitor(options: M3CapacitorOptions = {}) {
     },
   }
 }
+
+export { usePermission, type Permission, type PermissionOptions } from './usePermission'

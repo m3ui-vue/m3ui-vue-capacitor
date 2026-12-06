@@ -17,7 +17,7 @@ theme, and the components' haptic feedback plays through the device's own haptic
 
 ```bash
 pnpm add @m3ui-vue/capacitor @m3ui-vue/m3ui-vue @capacitor/core @capacitor/app
-pnpm add @capacitor/haptics @capacitor/network @capacitor/share # optional, one per entry you use
+pnpm add @capacitor/haptics @capacitor/network @capacitor/share @capacitor/splash-screen @capacitor/keyboard # optional, one per entry you use
 ```
 
 Capacitor 9 or later, m3ui-vue 1.16.0 or later.
@@ -95,6 +95,39 @@ Opens the system share sheet; where nothing can share (a desktop browser), copie
 (`silent` to show your own from the `shared` event: `'shared' | 'copied' | 'cancelled' | 'failed'`). Other attributes go
 to its `MIconButton`; the default slot takes a trigger of your own (`{ share }`). `useShare()` gives `canShare` and
 `share(content)` without the button.
+
+## Splash
+
+```vue
+<MSplash v-model="booting" logo="/icon.svg" title="Chime" @shown="hideNativeSplash" />
+```
+
+`hideNativeSplash()` (`/splash`) hides the native splash once m3ui-vue's `MSplash` is painted with its logo; set
+`"SplashScreen": { "launchAutoHide": false }` in capacitor.config so the native one waits. Give the native splash the
+same background and logo: on Android, Capacitor shows its own `res/drawable/splash` before your page.
+
+## Permissions
+
+```ts
+const camera = usePermission({
+  check: () => Camera.checkPermissions().then((p) => p.camera),
+  request: () => Camera.requestPermissions({ permissions: ['camera'] }).then((p) => p.camera),
+})
+if (await camera.ask()) startScanner()
+```
+
+```vue
+<MPermissionPrompt v-bind="camera.prompt.value" icon="photo_camera" title="Use the camera?" text="To scan the code." />
+```
+
+`ask()` is true at once when granted; otherwise m3ui-vue's `MPermissionPrompt` explains first (`explainFirst: false`
+only after a first no), Continue asks the system, and once it's denied for good the prompt offers `openSettings` (a
+settings plugin of your choice; without it, it only closes). `state` and `check()` give the last state.
+
+## Keyboard
+
+`useKeyboard()` (`/keyboard`): `visible` and `height`, live, and `m3-keyboard-open` on `<html>` while it's up, to hide a
+navigation bar or a FAB (the page already shrinks above the keyboard). `hideKeyboard()` closes it.
 
 `/network` and `/share` components use their own CSS: import `@m3ui-vue/capacitor/styles`.
 

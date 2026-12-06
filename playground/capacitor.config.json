@@ -1,5 +1,10 @@
 {
   "appId": "dev.m3ui.capacitor.playground",
   "appName": "M3 Capacitor",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
 }

@@ -184,9 +184,12 @@ importers:
       '@capacitor/share':
         specifier: ^9.0.2
         version: 9.0.2(@capacitor/core@9.1.0)
+      '@capacitor/splash-screen':
+        specifier: ^9.0.2
+        version: 9.0.2(@capacitor/core@9.1.0)
       '@m3ui-vue/m3ui-vue':
-        specifier: link:../m3ui-vue
-        version: link:../m3ui-vue
+        specifier: ^1.16.0
+        version: 1.16.0(tailwindcss@4.3.5)(vue@3.5.47(typescript@6.0.3))
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.4
@@ -226,16 +229,25 @@ importers:
       '@capacitor/app':
         specifier: ^9.0.2
         version: 9.0.2(@capacitor/core@9.1.0)
+      '@capacitor/camera':
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@capacitor/core':
         specifier: ^9.1.0
         version: 9.1.0
       '@capacitor/haptics':
         specifier: ^9.0.0
         version: 9.0.0(@capacitor/core@9.1.0)
+      '@capacitor/keyboard':
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@capacitor/network':
         specifier: ^9.0.2
         version: 9.0.2(@capacitor/core@9.1.0)
       '@capacitor/share':
+        specifier: ^9.0.2
+        version: 9.0.2(@capacitor/core@9.1.0)
+      '@capacitor/splash-screen':
         specifier: ^9.0.2
         version: 9.0.2(@capacitor/core@9.1.0)
       '@m3ui-vue/capacitor':
@@ -313,6 +325,11 @@ packages:
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
+  '@capacitor/camera@9.0.0':
+    resolution: {integrity: sha512-Q4kC52z28+6GUTOc8UgM4gcCWvHnFNYRgeta2HbTbUvVO6DguRYhSK95n5EL7g83gKvgYHQzGYJPodckFLBfcg==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+
   '@capacitor/cli@9.1.0':
     resolution: {integrity: sha512-LDF8k3b3TMteE8NWwZSk+smQhMOf/sVV3AprVMvZoWKyvB4251Ktv1XidkJZkG+WDq2X1QruaxFhOOHZPiHcBQ==}
     engines: {node: '>=24.0.0'}
@@ -338,6 +355,11 @@ packages:
 
   '@capacitor/share@9.0.2':
     resolution: {integrity: sha512-xWbMyQNSSXX+FXGjJJoYClf86xFlVDjl40A6ucjJmK8h55eFwYA7DobuENOO2EGPYQwEHmPoMa/GFT1DlutAwg==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+
+  '@capacitor/splash-screen@9.0.2':
+    resolution: {integrity: sha512-QqgT53tX5Pi1GcdDdvjUAX5bV3sn5+ULZh+F53VIpYvc+vh804zkcgoGYHHFxfv/dicXe+mYZ/YX3r1ZKaFwTA==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
@@ -395,6 +417,130 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@m3ui-vue/m3ui-vue@1.16.0':
+    resolution: {integrity: sha512-EpPIrDU0yhhDNx1RbGRLWlLJgijcWDQkbdAup6dCYK4ZRkSSxeWXm6PcwHQGBnbjDUe5bzLvlCjIZYwJDIAVgw==}
+    peerDependencies:
+      '@codemirror/commands': '*'
+      '@codemirror/lang-cpp': '*'
+      '@codemirror/lang-css': '*'
+      '@codemirror/lang-html': '*'
+      '@codemirror/lang-javascript': '*'
+      '@codemirror/lang-json': '*'
+      '@codemirror/lang-python': '*'
+      '@codemirror/lang-rust': '*'
+      '@codemirror/lang-vue': '*'
+      '@codemirror/language': '*'
+      '@codemirror/legacy-modes': '*'
+      '@codemirror/state': '*'
+      '@codemirror/theme-one-dark': '*'
+      '@codemirror/view': '*'
+      '@tiptap/extension-color': '*'
+      '@tiptap/extension-highlight': '*'
+      '@tiptap/extension-image': '*'
+      '@tiptap/extension-link': '*'
+      '@tiptap/extension-placeholder': '*'
+      '@tiptap/extension-text-align': '*'
+      '@tiptap/extension-text-style': '*'
+      '@tiptap/extension-underline': '*'
+      '@tiptap/starter-kit': '*'
+      '@tiptap/vue-3': '*'
+      '@tsparticles/engine': '>=4.6.0'
+      '@tsparticles/slim': '>=4.6.0'
+      '@xterm/addon-fit': '*'
+      '@xterm/xterm': '*'
+      chart.js: '*'
+      codemirror: '*'
+      highlight.js: '*'
+      jsbarcode: '*'
+      maplibre-gl: ^5.0.0 || ^6.0.0
+      markdown-it: '*'
+      material-symbols: '*'
+      pdf-lib: '*'
+      pdfjs-dist: '*'
+      qrcode-generator: '*'
+      tailwindcss: ^4.0.0
+      vue: ^3.5.0
+      vue-chartjs: '*'
+    peerDependenciesMeta:
+      '@codemirror/commands':
+        optional: true
+      '@codemirror/lang-cpp':
+        optional: true
+      '@codemirror/lang-css':
+        optional: true
+      '@codemirror/lang-html':
+        optional: true
+      '@codemirror/lang-javascript':
+        optional: true
+      '@codemirror/lang-json':
+        optional: true
+      '@codemirror/lang-python':
+        optional: true
+      '@codemirror/lang-rust':
+        optional: true
+      '@codemirror/lang-vue':
+        optional: true
+      '@codemirror/language':
+        optional: true
+      '@codemirror/legacy-modes':
+        optional: true
+      '@codemirror/state':
+        optional: true
+      '@codemirror/theme-one-dark':
+        optional: true
+      '@codemirror/view':
+        optional: true
+      '@tiptap/extension-color':
+        optional: true
+      '@tiptap/extension-highlight':
+        optional: true
+      '@tiptap/extension-image':
+        optional: true
+      '@tiptap/extension-link':
+        optional: true
+      '@tiptap/extension-placeholder':
+        optional: true
+      '@tiptap/extension-text-align':
+        optional: true
+      '@tiptap/extension-text-style':
+        optional: true
+      '@tiptap/extension-underline':
+        optional: true
+      '@tiptap/starter-kit':
+        optional: true
+      '@tiptap/vue-3':
+        optional: true
+      '@tsparticles/engine':
+        optional: true
+      '@tsparticles/slim':
+        optional: true
+      '@xterm/addon-fit':
+        optional: true
+      '@xterm/xterm':
+        optional: true
+      chart.js:
+        optional: true
+      codemirror:
+        optional: true
+      highlight.js:
+        optional: true
+      jsbarcode:
+        optional: true
+      maplibre-gl:
+        optional: true
+      markdown-it:
+        optional: true
+      material-symbols:
+        optional: true
+      pdf-lib:
+        optional: true
+      pdfjs-dist:
+        optional: true
+      qrcode-generator:
+        optional: true
+      vue-chartjs:
+        optional: true
 
   '@one-ini/wasm@0.2.1':
     resolution: {integrity: sha512-TUqERXGNTifZ9y2g3wPxQrw3HpHv/02DsW3D90T9x0hhonrL1ZqpSmNrU2XkoIq0fP1N6gZfVQzy2Fw1ZvGBNg==}
@@ -1270,6 +1416,14 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  shape-morph@0.4.0:
+    resolution: {integrity: sha512-+vXx85+sLD0ssMHprfLwpBnZc1moFCe0VaWVjoaDSTK9gudZue1c3DvKDn0kN9ItPsL/Y1iarFMnyz8dej/tMw==}
+    peerDependencies:
+      react: '>=18.0.0'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
   shebang-command@2.0.0:
     resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
     engines: {node: '>=8'}
@@ -1639,6 +1793,10 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.1.0
 
+  '@capacitor/camera@9.0.0(@capacitor/core@9.1.0)':
+    dependencies:
+      '@capacitor/core': 9.1.0
+
   '@capacitor/cli@9.1.0':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8
@@ -1680,6 +1838,10 @@ snapshots:
       '@capacitor/core': 9.1.0
 
   '@capacitor/share@9.0.2(@capacitor/core@9.1.0)':
+    dependencies:
+      '@capacitor/core': 9.1.0
+
+  '@capacitor/splash-screen@9.0.2(@capacitor/core@9.1.0)':
     dependencies:
       '@capacitor/core': 9.1.0
 
@@ -1783,6 +1945,14 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@m3ui-vue/m3ui-vue@1.16.0(tailwindcss@4.3.5)(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      shape-morph: 0.4.0
+      tailwindcss: 4.3.5
+      vue: 3.5.47(typescript@6.0.3)
+    transitivePeerDependencies:
+      - react
 
   '@one-ini/wasm@0.2.1': {}
 
@@ -2555,6 +2725,8 @@ snapshots:
   scule@1.3.0: {}
 
   semver@7.8.6: {}
+
+  shape-morph@0.4.0: {}
 
   shebang-command@2.0.0:
     dependencies:

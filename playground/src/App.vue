@@ -37,11 +37,21 @@ const sections = [
     <MNavigationDrawer
       v-model="drawer"
       modal
-      title="Playground"
+      header-bleed
       :sections="sections"
       :selected="$route.path === '/' ? 'home' : $route.path === '/form' ? 'form' : String($route.params.id)"
       @select="drawer = false"
-    />
+    >
+      <!-- A cover under the status bar (header-bleed): it grows by insetTop so its text stays clear of the bar -->
+      <template #header="{ insetTop }">
+        <div class="relative bg-linear-to-br from-primary via-tertiary to-secondary" :style="{ height: `calc(8rem + ${insetTop})` }">
+          <div class="absolute bottom-0 start-0 p-4 text-white">
+            <p class="text-title-large">Playground</p>
+            <p class="text-body-small opacity-80">@m3ui-vue/capacitor</p>
+          </div>
+        </div>
+      </template>
+    </MNavigationDrawer>
     <MSnackbar />
   </div>
 </template>

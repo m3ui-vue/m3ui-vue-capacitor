@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  MBottomSheet, MButton, MCard, MDatePicker, MDialog, MFabMenu, MSelect, MSideSheet, haptic,
+  MBottomSheet, MButton, MSwitch, MCard, MDatePicker, MDialog, MFabMenu, MSelect, MSideSheet, haptic,
   type HapticType,
 } from '@m3ui-vue/m3ui-vue'
 
 const dialog = ref(false)
+// viewport-fit=cover: the page runs under the system bars and the components pad themselves (edge to edge). Off:
+// Capacitor pads the WebView and Android draws the bars' strips itself
+const edge = ref(localStorage.getItem('pg-edge') !== 'off')
+function setEdge(on: boolean) {
+  localStorage.setItem('pg-edge', on ? 'on' : 'off')
+  location.reload()
+}
 const sheet = ref(false)
 const side = ref(false)
 const fruit = ref('apple')
@@ -32,6 +39,14 @@ const kinds: HapticType[] = ['longPress', 'keyboardTap', 'reject', 'confirm', 's
         <MButton variant="tonal" @click="side = true">Side sheet</MButton>
         <MButton variant="outlined" to="/detail/a">Go to a page</MButton>
       </div>
+    </MCard>
+
+    <MCard variant="filled" class="flex items-center gap-4 p-4">
+      <div class="flex-1">
+        <p class="text-title-medium">Edge to edge</p>
+        <p class="text-body-medium text-on-surface-variant">viewport-fit=cover; off, the system bars take their own space</p>
+      </div>
+      <MSwitch :model-value="edge" @update:model-value="setEdge" />
     </MCard>
 
     <MCard variant="filled" class="flex flex-col gap-4 p-4">

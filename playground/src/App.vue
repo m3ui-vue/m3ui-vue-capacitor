@@ -14,6 +14,7 @@ const sections = [
       { value: 'home', label: 'Home', icon: 'home', click: () => router.push('/') },
       { value: 'a', label: 'Detail A', icon: 'description', click: () => router.push('/detail/a') },
       { value: 'b', label: 'Detail B', icon: 'article', click: () => router.push('/detail/b') },
+      { value: 'form', label: 'Form & keyboard', icon: 'keyboard', click: () => router.push('/form') },
     ],
   },
 ]
@@ -26,7 +27,7 @@ const sections = [
         <MIconButton :icon="themeIcon[theme]" label="Theme" @click="cycle" />
       </template>
     </MTopAppBar>
-    <main class="min-h-0 flex-1 overflow-y-auto ps-(--m3-safe-start) pe-(--m3-safe-end) pb-(--m3-safe-bottom)">
+    <main class="min-h-0 flex-1 overflow-y-auto ps-(--m3-safe-start) pe-(--m3-safe-end) pb-(--m3-safe-bottom)" :class="$route.path === '/form' && 'overflow-hidden'">
       <RouterView />
     </main>
     <MNavigationDrawer
@@ -34,7 +35,7 @@ const sections = [
       modal
       title="Playground"
       :sections="sections"
-      :selected="$route.path === '/' ? 'home' : String($route.params.id)"
+      :selected="$route.path === '/' ? 'home' : $route.path === '/form' ? 'form' : String($route.params.id)"
       @select="drawer = false"
     />
   </div>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { MNavigationDrawer, MTopAppBar, MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MNavigationDrawer, MSnackbar, MTopAppBar, MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MOfflineBanner } from '@m3ui-vue/capacitor/network'
+import { MShareButton } from '@m3ui-vue/capacitor/share'
 
 const drawer = ref(false)
 const router = useRouter()
@@ -24,9 +26,11 @@ const sections = [
   <div class="flex h-full flex-col bg-surface text-on-surface">
     <MTopAppBar title="M3 Capacitor" navigation-icon="menu" @navigation="drawer = true">
       <template #actions>
+        <MShareButton title="m3ui-vue" text="Material 3 for Vue, in a Capacitor app" url="https://m3ui.dev" />
         <MIconButton :icon="themeIcon[theme]" label="Theme" @click="cycle" />
       </template>
     </MTopAppBar>
+    <MOfflineBanner />
     <main class="min-h-0 flex-1 overflow-y-auto ps-(--m3-safe-start) pe-(--m3-safe-end) pb-(--m3-safe-bottom)" :class="$route.path === '/form' && 'overflow-hidden'">
       <RouterView />
     </main>
@@ -38,5 +42,6 @@ const sections = [
       :selected="$route.path === '/' ? 'home' : $route.path === '/form' ? 'form' : String($route.params.id)"
       @select="drawer = false"
     />
+    <MSnackbar />
   </div>
 </template>

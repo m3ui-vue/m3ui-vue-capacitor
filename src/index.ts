@@ -53,6 +53,20 @@ function followTheme(): () => void {
   return () => observer.disconnect()
 }
 
+// Without viewport-fit=cover the page stops at the system bars, and the strips under them are the native theme's
+// window background: a fixed color that ignores the app's theme (dark icons on dark gray in a light app). Only a
+// warning, in development: an app may want it, and set that color in its Android theme
+function warnWithoutCover() {
+  if (typeof process !== 'undefined' && process.env.NODE_ENV === 'production') return
+  const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')
+  if (meta?.content.includes('viewport-fit=cover')) return
+  console.warn(
+    '[@m3ui-vue/capacitor] The viewport meta tag has no viewport-fit=cover, so the system bars take their own space ' +
+      "and Android paints them with the native theme's background, not the app's. Add it to run edge to edge; the " +
+      'components keep clear of the bars by themselves. See https://m3ui.dev/integrations/capacitor',
+  )
+}
+
 /**
  * Wires the app to Capacitor. Call it once at startup (or `app.use(createM3Capacitor())`); it does nothing in a
  * browser, so the same build runs on the web. Returns a function that undoes it
@@ -68,6 +82,7 @@ export function setupM3Capacitor(options: M3CapacitorOptions = {}): () => void {
   cleanups.push(() => root.classList.remove('m3-native', `m3-${platform}`))
 
   if (systemBars) cleanups.push(followTheme())
+  warnWithoutCover()
 
   if (backButton) {
     // A listener of ours replaces Capacitor's default (history back, else exit)

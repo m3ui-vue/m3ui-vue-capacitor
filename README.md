@@ -17,7 +17,7 @@ theme, and the components' haptic feedback plays through the device's own haptic
 
 ```bash
 pnpm add @m3ui-vue/capacitor @m3ui-vue/m3ui-vue @capacitor/core @capacitor/app
-pnpm add @capacitor/haptics # optional, for /haptics
+pnpm add @capacitor/haptics @capacitor/network @capacitor/share # optional, one per entry you use
 ```
 
 Capacitor 9 or later, m3ui-vue 1.16.0 or later.
@@ -46,7 +46,9 @@ And let the page run under the system bars (the components keep clear of them, s
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 ```
 
-In a browser it all does nothing, so the same build runs on the web.
+In a browser it all does nothing, so the same build runs on the web. Without `viewport-fit=cover` it warns in
+development: the system bars then take their own space, and Android paints them with the native theme's background,
+not the app's.
 
 | Option | Default | |
 |---|---|---|
@@ -65,6 +67,36 @@ highlight, the overscroll glow and the long-press callout on links and images.
 `installNativeHaptics()` plays every component's haptic feedback (a long press that picks something up, a key tap, a
 refused drop) through `@capacitor/haptics`; iOS has no `navigator.vibrate`, so without it there are none there.
 `capacitorHaptics` is the handler itself, to wrap in your own.
+
+## Network
+
+```vue
+<script setup>
+import { MOfflineBanner, useNetwork } from '@m3ui-vue/capacitor/network'
+const { connected, connectionType } = useNetwork()
+</script>
+
+<MTopAppBar title="Inbox" />
+<MOfflineBanner />
+```
+
+`useNetwork()`: `connected` and `connectionType` (`'wifi' | 'cellular' | 'none' | 'unknown'`), live, one listener for the
+whole app. `MOfflineBanner`: a strip that says the device is offline and, for `onlineDuration` (2000 ms), that it's
+back, then folds away; put it where it belongs in your layout. `connected` overrides the device's state (your own
+check of a server), `offlineText` / `onlineText` the locale's strings.
+
+## Share
+
+```vue
+<MShareButton title="A recipe" text="Look at this" url="https://example.com/r/12" />
+```
+
+Opens the system share sheet; where nothing can share (a desktop browser), copies the link and says so in a toast
+(`silent` to show your own from the `shared` event: `'shared' | 'copied' | 'cancelled' | 'failed'`). Other attributes go
+to its `MIconButton`; the default slot takes a trigger of your own (`{ share }`). `useShare()` gives `canShare` and
+`share(content)` without the button.
+
+`/network` and `/share` components use their own CSS: import `@m3ui-vue/capacitor/styles`.
 
 ## License
 

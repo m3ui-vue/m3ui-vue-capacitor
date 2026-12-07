@@ -40,7 +40,7 @@ createApp(App).use(createM3UI()).use(createM3Capacitor()).mount('#app')
 ```
 
 And let the page run under the system bars (the components keep clear of them, see
-[safe areas](https://m3ui.dev/setup#safe-areas)):
+[safe areas](https://m3ui.dev/getting-started/setup#safe-areas)):
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

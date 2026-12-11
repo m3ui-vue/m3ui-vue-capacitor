@@ -1,6 +1,6 @@
 {
   "name": "@m3ui-vue/capacitor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Capacitor integration for m3ui-vue: Android's back button through the open surfaces, system bars that follow the theme, native haptics, keyboard insets",
   "keywords": [
     "capacitor",
@@ -70,7 +70,7 @@
     "@capacitor/network": ">=9",
     "@capacitor/share": ">=9",
     "@capacitor/splash-screen": ">=9",
-    "@m3ui-vue/m3ui-vue": "^1.16.0",
+    "@m3ui-vue/m3ui-vue": "^1.16.0 || ^2.0.0",
     "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
@@ -98,7 +98,7 @@
     "@capacitor/network": "^9.0.2",
     "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
-    "@m3ui-vue/m3ui-vue": "^1.16.0",
+    "@m3ui-vue/m3ui-vue": "^2.0.2",
     "@types/node": "^24.0.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.6.0",
